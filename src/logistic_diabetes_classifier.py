@@ -123,8 +123,10 @@ if __name__ == '__main__':
     # Extract features and target
     y = np.array(list(file["Outcome"]))   # Target
     glucose_data = list(file["Glucose"])
-    bmi_data = list(file["BMI"])
-    x = np.array([glucose_data, bmi_data]).transpose()
+    bmi_data = list(file["BMI"])    
+    blood_pressure = list(file["BloodPressure"])
+    age = list(file["Age"])
+    x = np.array([glucose_data, bmi_data, blood_pressure, age]).transpose()
 
     # Split dataset (80% train, 20% test)
     x_train, x_test, y_train, y_test = train_test_split(x, y, train_size=0.8)
